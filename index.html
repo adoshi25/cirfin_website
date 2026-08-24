@@ -74,12 +74,11 @@
   }
   /* Phone-width only (not tablets). Hero title/subhead stay centered
      (inherited from base #intro rules); only the two panel cards go
-     left-aligned, with the podcast card given slightly more width and
-     a smaller heading so its title fits on one line. */
+     left-aligned. Both cards stay equal width — their titles can wrap
+     to a second line if needed. */
   @media (max-width: 600px){
-    #intro .intro-panels{ text-align:left; grid-template-columns:1.15fr 1fr; }
-    #intro .intro-panel{ align-items:flex-start; text-align:left; padding:16px 10px; }
-    #intro .intro-panel h2{ font-size:15px; }
+    #intro .intro-panels{ text-align:left; }
+    #intro .intro-panel{ align-items:flex-start; text-align:left; }
   }
   .scroll-button{
     position:absolute; bottom:calc(26px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
