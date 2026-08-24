@@ -17,6 +17,10 @@
     font-size:clamp(44px,6vw,72px); margin:0 0 18px; line-height:1.08;
   }
   .page-hero p{ color:var(--text-dim); max-width:640px; font-size:18px; line-height:1.65; }
+  .page-hero h1 .mobile-break{ display:none; }
+  @media (max-width: 600px){
+    .page-hero h1 .mobile-break{ display:block; }
+  }
   .times-sections{
     display:flex; gap:8px; flex-wrap:nowrap; align-items:center;
     padding:16px 0; margin-bottom:36px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
@@ -46,7 +50,7 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <h1>The CirFin Times</h1>
+      <h1>The CirFin<br class="mobile-break"> Times</h1>
     </div>
   </section>
   <section style="padding-top:0;">
