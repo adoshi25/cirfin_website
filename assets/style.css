@@ -435,3 +435,11 @@ a:hover .arrow-right{ transform:translateX(3px); }
   nav.main a{ padding:12px 0; width:100%; border-bottom:1px solid var(--line); font-size:15px; }
   nav.main .btn{ margin-top:14px; }
 }
+
+.story-caption{
+  margin-top:10px;
+  font-style:italic;
+  font-size:14px;
+  color:var(--text-dim);
+  text-align:center;
+}
