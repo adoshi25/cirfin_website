@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CirFin — Conversations and independent writing</title>
 <meta name="description" content="CirFin brings people and ideas into focus through thoughtful conversations and independent writing about what shapes our world.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,9 +69,10 @@
     #intro .intro-panel h2{ font-size:18px; margin-bottom:12px; }
     #intro .intro-panel p{ font-size:12px; margin-bottom:10px; }
     #intro .intro-panel a{ font-size:11px; }
+    .scroll-button{ bottom:calc(48px + env(safe-area-inset-bottom)); }
   }
   .scroll-button{
-    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+    position:absolute; bottom:calc(26px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
     width:44px; height:44px; border:1px solid var(--line-strong); border-radius:50%;
     background:transparent; color:var(--accent);
     display:flex; align-items:center; justify-content:center;
