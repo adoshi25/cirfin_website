@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is blockchain? — CirFin Times</title>
+<meta name="description" content="Using the familiar computer-science concept of a linked list, the author builds up an intuitive explanation of what a blockchain actually is and why its insert-only, hash-linked structure makes it secure and tamper-resistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a href="../index.html" class="logo">CirFin</a>
+    <nav class="main">
+      <a href="../index.html">Home</a>
+      <a href="../podcast.html">Podcast</a>
+      <a href="../times.html" class="active">CirFin Times</a>
+    </nav>
+    <div class="bar-actions"><button class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">&#9728;</button><button class="navmenu-toggle" aria-label="Menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="article-hero">
+    <div class="wrap">
+      <a class="back-link" href="../times.html">← Back to CirFin Times</a>
+      <h1>What is blockchain?</h1>
+      <div class="article-byline">
+        <span>Aaryan Doshi</span>
+        <span class="dot"></span>
+        <span>July 2, 2022</span>
+        <span class="dot"></span>
+        <span>3 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="cover article-cover"><img src="https://static.wixstatic.com/media/40f264_007f9ddb29434fe382527461357c3b91~mv2.png" alt="What is blockchain?" style="view-transition-name:cover-what-is-blockchain" loading="lazy"></div>
+      <div class="article-body">
+        <p>What really is a blockchain? In my journey to understand how fintech can enable a circular economy I came across this term often. If you do a google search or even ask ChatGPT, you will find lots of explanations of what a blockchain is.</p>
+      <p>Some things become apparent very quickly:</p>
+      <ul><li>A blockchain is secure because it cannot be tampered with - but why?</li><li>A blockchain is decentralized and therefore better than a centralized system - but how?</li><li>A blockchain uses an intermediary to validate transactions - but then how is it different than a normal intermediary like a bank?</li></ul>
+      <p>For every "situation" or "example" I encountered, I would find asking myself "but I can solve that without using a blockchain". So here is my attempt to frame blockchain in a way that I can explain to my peers.</p>
+      <p>We have all learnt about Linked Lists in Computer Science Class. A linked list contains a sequence (chain) of nodes and each node points to the previous or the next node in the sequence. A node holds data or anything of value. In our CS class we learn about manipulating the linked list by operations such as insert, update or remove. So in a normal linked list structure we can:</p>
+      <ul><li>Add or insert a new node</li><li>Change the node positions, i.e. changing the positions of the nodes in the list</li><li>Update the data in the node</li><li>Remove a node from the list</li></ul>
+      <p>However, what if there was a "special" kind of linked list with four variances from a normal linked list:</p>
+      <ul><li>Only allow insert operations - meaning that we can no longer remove any nodes or change the positions of the nodes in the list. In this specialized list, we can only insert nodes to the end of the list.</li><li>Each node in the list must at least have a unique key (alphanumeric characters) that identifies the node in the list.</li><li>Instead of holding a reference to the next node or the previous node, each node stores the unique key of the previous node</li><li>Each node in the list also maintains a copy of the entire list</li></ul>
+      <p>So now we have a list of nodes with each node having a unique key and then also keeping the unique for the previous node in the list as well as maintaining copy of this sequence.</p>
+      <p>Now replace the word "list" with chain, the word node with "block" and the word "unique key" with "hash" i.e. we have a chain of blocks with each block having a unique hash! And that in a nutshell is a blockchain.</p>
+      <p>A blockchain is a special kind of linked list that only supports insert operations to introduce new blocks (nodes) in the list. Each block has a unique hash (key) and also stores the hash for the previous block in the chain. Each block also maintains a copy of the chain.</p>
+      </div>
+
+      <div class="article-foot">
+        <a class="btn ghost" href="../times.html">← All of CirFin Times</a>
+        <a class="btn primary" href="mailto:cirfinorg@gmail.com">Discuss this piece</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:10px;">CirFin</div>
+        <p style="color:var(--text-dim); font-size:14px;">Stories, opinions, and lessons from the best of the best.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="../podcast.html">Podcast</a>
+        <a href="../times.html">CirFin Times</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="mailto:cirfinorg@gmail.com">cirfinorg@gmail.com</a>
+        <a href="https://www.youtube.com/playlist?list=PL9DrhYMRnzSUXSZbwNfoGp1QJdYQYfTbT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+
+
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/data.js?v=4"></script>
+<script src="../assets/main.js?v=4"></script>
+</body>
+</html>

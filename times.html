@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The CirFin Times</title>
+<meta name="description" content="The CirFin Times.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=10">
+<style>
+  .page-hero{ padding:64px 0 40px; }
+  .page-hero h1{
+    font-family:var(--serif-news); font-weight:400;
+    font-size:clamp(44px,6vw,72px); margin:0 0 18px; line-height:1.08;
+  }
+  .page-hero p{ color:var(--text-dim); max-width:640px; font-size:18px; line-height:1.65; }
+  .times-sections{
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    padding:16px 0; margin-bottom:36px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .times-section-tab{
+    border:0; border-bottom:2px solid transparent; background:transparent; color:var(--text-dim);
+    cursor:pointer; padding:8px 12px; font-family:var(--serif-news); font-size:15px;
+  }
+  .times-section-tab:hover, .times-section-tab.active{ color:var(--text); border-bottom-color:var(--accent); }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a href="index.html" class="logo">CirFin</a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="times.html" class="active">CirFin Times</a>
+    </nav>
+    <div class="bar-actions"><button class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">&#9728;</button><button class="navmenu-toggle" aria-label="Menu">☰</button></div>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>The CirFin Times</h1>
+    </div>
+  </section>
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="times-sections" id="times-sections" aria-label="Article sections"></div>
+      <div class="times-grid" id="times-grid"></div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:10px;">CirFin</div>
+        <p style="color:var(--text-dim); font-size:14px;">Stories, opinions, and lessons.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="podcast.html">Podcast</a>
+        <a href="times.html">CirFin Times</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="mailto:cirfinorg@gmail.com">cirfinorg@gmail.com</a>
+        <a href="https://www.youtube.com/playlist?list=PL9DrhYMRnzSUXSZbwNfoGp1QJdYQYfTbT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+
+
+    </div>
+  </div>
+</footer>
+<script src="assets/data.js?v=4"></script>
+<script src="assets/main.js?v=4"></script>
+<script>
+  function coverHTML(article) {
+    const initial = article.title.trim()[0].toUpperCase();
+    const image = article.image
+      ? `<img src="${article.image}" alt="${article.title}" loading="lazy" style="view-transition-name:cover-${article.slug}">`
+      : `<span class="initial">${initial}</span>`;
+    return `<div class="cover placeholder">${image}<span class="date-chip">${article.date}</span></div>`;
+  }
+
+  const CATEGORY_ORDER = ["Climate", "Tech", "Entrepreneurship", "Opinion"];
+  const knownCategories = new Set(ARTICLES.map(a => a.category));
+  const sections = ["All", ...CATEGORY_ORDER.filter(c => knownCategories.has(c) || c === "Opinion")];
+  let activeSection = "All";
+  const tabsEl = document.getElementById("times-sections");
+  const gridEl = document.getElementById("times-grid");
+
+  tabsEl.innerHTML = sections.map(section => `<button class="times-section-tab${section === "All" ? " active" : ""}" data-section="${section}">${section}</button>`).join("");
+
+  function render() {
+    const articles = activeSection === "All" ? ARTICLES : ARTICLES.filter(article => article.category === activeSection);
+    const [feature, ...rest] = articles;
+    if (!feature) {
+      gridEl.innerHTML = `<p style="color:var(--text-dim);">No articles in this section yet.</p>`;
+      return;
+    }
+    const featureHTML = activeSection === "All" ? `
+      <a class="times-feature" href="times/${feature.slug}.html">
+        ${coverHTML(feature)}
+        <div class="body">
+          <span class="kicker">Latest</span>
+          <h3>${feature.title}</h3>
+          <p class="desc">${feature.excerpt}</p>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;">${feature.category} · ${feature.read}</span>
+        </div>
+      </a>` : "";
+    const cards = (activeSection === "All" ? rest : articles).map(article => `
+    <a class="times-card" href="times/${article.slug}.html">
+      ${coverHTML(article)}
+      <div class="body">
+        <span class="ep-num">${article.category} · ${article.read}</span>
+        <h3>${article.title}</h3>
+        <p class="desc">${article.excerpt}</p>
+      </div>
+    </a>`).join("");
+    gridEl.innerHTML = featureHTML + cards;
+  }
+
+  tabsEl.addEventListener("click", (event) => {
+    const tab = event.target.closest(".times-section-tab");
+    if (!tab) return;
+    tabsEl.querySelectorAll(".times-section-tab").forEach(button => button.classList.remove("active"));
+    tab.classList.add("active");
+    activeSection = tab.dataset.section;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

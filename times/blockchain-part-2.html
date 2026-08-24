@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain - Part 2 — CirFin Times</title>
+<meta name="description" content="Continuing the blockchain explainer series, this post uses a simple game-score example to illustrate how blockchain's linked, hash-based structure resists tampering and avoids single points of failure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a href="../index.html" class="logo">CirFin</a>
+    <nav class="main">
+      <a href="../index.html">Home</a>
+      <a href="../podcast.html">Podcast</a>
+      <a href="../times.html" class="active">CirFin Times</a>
+    </nav>
+    <div class="bar-actions"><button class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">&#9728;</button><button class="navmenu-toggle" aria-label="Menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="article-hero">
+    <div class="wrap">
+      <a class="back-link" href="../times.html">← Back to CirFin Times</a>
+      <h1>Blockchain - Part 2</h1>
+      <div class="article-byline">
+        <span>Aaryan Doshi</span>
+        <span class="dot"></span>
+        <span>August 15, 2022</span>
+        <span class="dot"></span>
+        <span>3 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="cover article-cover"><img src="https://static.wixstatic.com/media/40f264_48c9bff9b3214326b422404b56cb5517~mv2.jpg" alt="Blockchain - Part 2" style="view-transition-name:cover-blockchain-part-2" loading="lazy"></div>
+      <div class="article-body">
+        <p>In my earlier post, we framed blockchain as a linked list of nodes, with each node having a unique hash and storing the key of the previous node as well as a copy of the entire chain.</p>
+      <p>Let's assume that each node or block now represents a game. Each block holds the score, the date the game took place, and a hash key. Each node also holds the hash key for the previous node, i.e., the previous game. If we have four games, we would have Game 1 &lt;— Game 2 &lt;— Game 3 &lt;— Game 4. That is our blockchain that stores the game results.</p>
+      <p>If someone wants to change the score for Game 2 now falsely, they can only do so by adding a new node, Game 2a (remember that in this special linked list, only insert operations are supported). Game 2a will also have a hash that is unique in the chain (different from the true node, Game 2).</p>
+      <p>The "false" node Game 2a will hold the key for Game 1, but Game 3 contains the key for Game 2 instead of Game 2a. So now we need to create Game 3a and then Game 4a. As more blocks are added to the blockchain, this becomes very difficult, making the chain more immune to any false changes.</p>
+      <p>Also, since each block has a copy of the chain, there is no single point of data loss; unlike a central repository, if any one block fails, data can be recovered from other blocks.</p>
+      <p>Finally, in a typical blockchain implementation, adding to the chain (like adding a false block) requires multiple other blocks to approve that change - this would be hard to achieve if different owners owned the blocks.</p>
+      <p>These characteristics make it hard for the blockchain to change or be corrupted. Thus, we can now define our blockchain as a technology that provides an immutable record of a group (or "chain") of blocks (that store data) owned by different users (persons or organizations) without the need to rely on an external authority to validate the authenticity and integrity of the data.</p>
+      </div>
+
+      <div class="article-foot">
+        <a class="btn ghost" href="../times.html">← All of CirFin Times</a>
+        <a class="btn primary" href="mailto:cirfinorg@gmail.com">Discuss this piece</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:10px;">CirFin</div>
+        <p style="color:var(--text-dim); font-size:14px;">Stories, opinions, and lessons from the best of the best.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="../podcast.html">Podcast</a>
+        <a href="../times.html">CirFin Times</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="mailto:cirfinorg@gmail.com">cirfinorg@gmail.com</a>
+        <a href="https://www.youtube.com/playlist?list=PL9DrhYMRnzSUXSZbwNfoGp1QJdYQYfTbT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+
+
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/data.js?v=4"></script>
+<script src="../assets/main.js?v=4"></script>
+</body>
+</html>

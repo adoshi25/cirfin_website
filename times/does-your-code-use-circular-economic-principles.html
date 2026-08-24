@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does Your Code Use Circular Economic Principles? — CirFin Times</title>
+<meta name="description" content="Drawing on a computer science class assignment involving binary trees, the author draws a parallel between reusable, API-driven code design and the principles of a circular economy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a href="../index.html" class="logo">CirFin</a>
+    <nav class="main">
+      <a href="../index.html">Home</a>
+      <a href="../podcast.html">Podcast</a>
+      <a href="../times.html" class="active">CirFin Times</a>
+    </nav>
+    <div class="bar-actions"><button class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">&#9728;</button><button class="navmenu-toggle" aria-label="Menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="article-hero">
+    <div class="wrap">
+      <a class="back-link" href="../times.html">← Back to CirFin Times</a>
+      <h1>Does Your Code Use Circular Economic Principles?</h1>
+      <div class="article-byline">
+        <span>Aaryan Doshi</span>
+        <span class="dot"></span>
+        <span>May 1, 2023</span>
+        <span class="dot"></span>
+        <span>3 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="cover article-cover"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Colorful_code_%28Unsplash%29.jpg/1280px-Colorful_code_%28Unsplash%29.jpg" alt="Does Your Code Use Circular Economic Principles?" style="view-transition-name:cover-does-your-code-use-circular-economic-principles" loading="lazy"></div>
+      <div class="article-body">
+        <p>In a previous blog post, I expounded upon the notion that a blockchain can be likened to a special kind of a linked list. Unbeknownst to me, the binary tree too possessed the remarkable ability to ignite a circular economy consciousness within me.</p>
+      <p>In my computer science class, we recently developed a program to store the states of the United States in a binary tree. In the initial stages, we were tasked with the responsibility of conceptualizing a framework (specifically, for the well-informed individuals in the field of computer science, it was a Java-based course). In the aforementioned framework, our primary objective was to furnish a set of methods or functions that would facilitate the execution of various use cases. These use cases encompass tasks such as the loading of data from a file, the insertion or removal of a state, the search for a specific state, the printing of states in a desired sequence, the traversal of a tree, the search for a specific state, or the act of clearing the structure and commencing with a fresh list, such as loading data from a new file. The aforementioned use cases were presented as a series of prompts to the the user interacting with the state tree system.</p>
+      <p>By outlining the methods that would be required to be reused throughout various prompt - data loading, insert operations into the tree, printing the tree, returning the size of the number of states in the three, and cleaning the tree - the assignment made our tasks easier.</p>
+      <p>As a consequence, we were able to apply our operations across multiple use cases. As an illustration, in order to display the states, one could employ methods such as loading followed by traversing. In order to initiate the loading of a new file, one would choose to use a series of methods, such as clear, load, and traverse.</p>
+      <p>However, what if our program was developed without a meticulously crafted guideline for formulating methods pertaining to reusability of our code? So now all the "code" we wrote to print the state would be in one large function. And we would write identical code over and over again (i.e., discard our previous code) to accommodate a different use case (i.e., load a new file with new states).</p>
+      <p>A software program that does not include any application programming interfaces (APIs) or methods is analogous to a production model that is based on a linear economy. In this approach, there is no consideration given to how the various components can be reused beyond the lifecycle of the use case.</p>
+      <p>A software program that incorporates application programming interfaces (APIs) can be likened to a circular economy framework, wherein every constituent of your product is meticulously engineered to facilitate its reusability. Similar to the program incorporating APIs, a circular product has been meticulously crafted with a focus on circularity, mirroring the principles of modularity, reusability, and the division of components into smaller, reusable units.</p>
+      <p>I encourage everyone to consider and compare circular and linear approaches in various fields such as programming, chemistry, architecture, gardening, literature, and fashion.</p>
+      </div>
+
+      <div class="article-foot">
+        <a class="btn ghost" href="../times.html">← All of CirFin Times</a>
+        <a class="btn primary" href="mailto:cirfinorg@gmail.com">Discuss this piece</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:10px;">CirFin</div>
+        <p style="color:var(--text-dim); font-size:14px;">Stories, opinions, and lessons from the best of the best.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="../podcast.html">Podcast</a>
+        <a href="../times.html">CirFin Times</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="mailto:cirfinorg@gmail.com">cirfinorg@gmail.com</a>
+        <a href="https://www.youtube.com/playlist?list=PL9DrhYMRnzSUXSZbwNfoGp1QJdYQYfTbT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+
+
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/data.js?v=4"></script>
+<script src="../assets/main.js?v=4"></script>
+</body>
+</html>

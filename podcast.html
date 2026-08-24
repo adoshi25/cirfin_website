@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podcast — CirFin</title>
+<meta name="description" content="Every CirFin episode — 48 conversations with scientists, policymakers, artists, and everyone in between.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=10">
+<style>
+  .page-hero{ padding:64px 0 40px; }
+  .page-hero h1{
+    font-family:var(--serif-news); font-weight:400;
+    font-size:clamp(44px,6vw,72px); margin:0; line-height:1.08;
+  }
+  .page-hero p{ color:var(--text-dim); max-width:560px; font-size:16px; }
+
+  .controls{
+    display:flex; flex-direction:column; gap:16px; align-items:stretch;
+    padding:20px 0 36px; border-bottom:1px solid var(--line); margin-bottom:36px;
+  }
+  #search{
+    width:100%; min-width:200px;
+    background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:10px;
+    color:var(--text); font-family:var(--sans); font-size:14px; padding:12px 16px;
+  }
+  #search:focus{ outline:none; border-color:var(--accent); }
+  .filter-chip{
+    border:1px solid var(--line-strong); border-radius:999px; padding:8px 16px;
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--text-dim); cursor:pointer; background:transparent; transition:all .15s ease;
+  }
+  .filter-chip:hover{ color:var(--text); border-color:var(--text-dim); }
+  .filter-chip.active{ background:var(--accent); border-color:var(--accent); color:#0A0A09; }
+  .filters-wrap{ display:flex; gap:8px; flex-wrap:wrap; width:100%; justify-content:center; }
+
+  #results-count{ color:var(--text-faint); font-size:13px; margin-bottom:20px; font-family:var(--mono); }
+  .grid.cols-3 a.card{ text-decoration:none; }
+  .empty-state{ text-align:center; padding:80px 0; color:var(--text-dim); display:none; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a href="index.html" class="logo">CirFin</a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="podcast.html" class="active">Podcast</a>
+      <a href="times.html">CirFin Times</a>
+    </nav>
+    <div class="bar-actions"><button class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">&#9728;</button><button class="navmenu-toggle" aria-label="Menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>The CirFin Podcast</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="controls">
+        <input id="search" type="text" placeholder="Search episodes, guests, topics…">
+        <div class="filters-wrap" id="filters"></div>
+      </div>
+      <div id="results-count"></div>
+      <div class="grid cols-3" id="episode-list"></div>
+      <div class="empty-state" id="empty-state">No episodes match that search. Try another term.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:10px;">CirFin</div>
+        <p style="color:var(--text-dim); font-size:14px;">Stories, opinions, and lessons.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="podcast.html">Podcast</a>
+        <a href="times.html">CirFin Times</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="mailto:cirfinorg@gmail.com">cirfinorg@gmail.com</a>
+        <a href="https://www.youtube.com/playlist?list=PL9DrhYMRnzSUXSZbwNfoGp1QJdYQYfTbT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+
+
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/main.js?v=4"></script>
+<script>
+  const list = document.getElementById("episode-list");
+  const countEl = document.getElementById("results-count");
+  const emptyEl = document.getElementById("empty-state");
+  const filtersEl = document.getElementById("filters");
+  const searchEl = document.getElementById("search");
+
+  const categories = {
+    Climate: ["Policy", "Ocean", "Science", "Agriculture", "Climate Justice", "Energy", "Urban Design", "Circularity", "Materials", "Waste", "Transportation", "Art", "Film", "Field Report", "Advocacy", "Justice", "Storytelling", "Wellness", "Culture"],
+    Tech: ["Technology"],
+    Entrepreneurship: ["Economics", "Fashion", "Food", "Mindset"]
+  };
+  const filters = ["All", ...Object.keys(categories)];
+  let activeFilter = "All";
+
+  function topicToCategory(topic) {
+    return Object.keys(categories).find(cat => categories[cat].includes(topic)) || "Climate";
+  }
+
+  filtersEl.innerHTML = filters.map(filter =>
+    `<button class="filter-chip${filter === "All" ? " active" : ""}" data-filter="${filter}">${filter}</button>`
+  ).join("");
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const filtered = EPISODES.filter(ep => {
+      const matchesTopic = activeFilter === "All" || topicToCategory(ep.topic) === activeFilter;
+      const haystack = `${ep.title} ${ep.guest} ${ep.role} ${ep.topic} ${ep.location}`.toLowerCase();
+      const matchesSearch = !q || haystack.includes(q);
+      return matchesTopic && matchesSearch;
+    });
+
+    countEl.textContent = `${filtered.length} episode${filtered.length !== 1 ? "s" : ""}`;
+    emptyEl.style.display = filtered.length ? "none" : "block";
+
+    list.innerHTML = filtered.map(ep => `
+      <a class="card" href="${ep.url}" target="_blank" rel="noopener">
+        <span class="ep-num">EP. ${String(ep.n).padStart(2,'0')}</span>
+        <h3 class="ep-title">${ep.title}</h3>
+        <div class="meta">
+          <span class="tag">${topicToCategory(ep.topic)}</span>
+        </div>
+        <p class="desc">${ep.guest !== "—" ? `${ep.guest}${ep.role ? " — " + ep.role : ""}` : "CirFin original"}</p>
+        <div class="card-foot"><span style="color:var(--text-faint);">YouTube</span><span class="card-link">Watch<span class="arrow-right"></span></span></div>
+      </a>
+    `).join("");
+  }
+
+  filtersEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-chip");
+    if (!btn) return;
+    filtersEl.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+  searchEl.addEventListener("input", render);
+
+  render();
+</script>
+</body>
+</html>

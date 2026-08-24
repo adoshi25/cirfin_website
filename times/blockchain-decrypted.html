@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Decrypted - for Circular Economy — CirFin Times</title>
+<meta name="description" content="A primer on how blockchains, transactions, and smart contracts work under the hood, explaining why smart contracts can remove the need for trusted middlemen in circular-economy transactions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a href="../index.html" class="logo">CirFin</a>
+    <nav class="main">
+      <a href="../index.html">Home</a>
+      <a href="../podcast.html">Podcast</a>
+      <a href="../times.html" class="active">CirFin Times</a>
+    </nav>
+    <div class="bar-actions"><button class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">&#9728;</button><button class="navmenu-toggle" aria-label="Menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="article-hero">
+    <div class="wrap">
+      <a class="back-link" href="../times.html">← Back to CirFin Times</a>
+      <h1>Blockchain Decrypted - for Circular Economy</h1>
+      <div class="article-byline">
+        <span>Aaryan Doshi</span>
+        <span class="dot"></span>
+        <span>August 4, 2024</span>
+        <span class="dot"></span>
+        <span>4 min read</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="cover article-cover"><img src="https://static.wixstatic.com/media/40f264_b8fdcafb18a0478d9411c77e1fdf4ccd~mv2.jpg" alt="Blockchain Decrypted - for Circular Economy" style="view-transition-name:cover-blockchain-decrypted" loading="lazy"></div>
+      <div class="article-body">
+        <p>So, I wanted to delve a bit deeper into blockchains. What makes them so unique? Why do they hold so much promise for the circular economy?</p>
+      <p>A blockchain is a series of blocks. Each block in a blockchain has some fundamental properties. Each block has:</p>
+      <ul><li>An index (position on the blockchain)</li><li>A number transactions</li><li>A unique key called hash identifies its position and the count of transactions. A hash is akin to a unique signature, like a fingerprint, that can be used to identify that block.</li><li>A hash for the previous block in the chain</li></ul>
+      <p>Each block as a unit contains more sub-units called transactions. A transaction:</p>
+      <ul><li>Represents actions such as depositing, withdrawing, or making a payment</li><li>Has an index in the block (because a block can many transactions)</li><li>Can have a fee required to process that transaction</li><li>An associated value</li><li>Contain other attributes such as "a sender" of payment and receiver of payment</li><li>Has a unique key called the hash</li></ul>
+      <p>A Smart Contract is like a particular type of transaction. A smart contract:</p>
+      <ul><li>Comprises of a set of if/else statement</li><li>Generates or executes an action if a set of conditions is met. An example may be to pay money after goods are delivered</li><li>Is code that executes on the blockchain</li></ul>
+      <p>The intent of a smart contract is to eliminate middlemen, i.e., to ensure that two people or businesses can work directly without needing an intermediary, which would otherwise be required due to a lack of trust.</p>
+      <p>For example, if person A wants to buy a pair of shoes directly from person B. Should person A pay person B first? Should person B send the pair of shoes to person A first? What if person A still needs to get the pair of shoes after paying? Or person B does not get the payment after sending the shoe? In such a situation, we have person C in the middle as an intermediary. With this revised situation, person A sends payment to person C. Likewise, person B sends the pair of shows to person C. Finally, person C facilitates or completes the exchange by sending payment to person B and the shoes to person A.</p>
+      <p>The smart contract replaces the role of the intermediaries like person C in a blockchain. As it is a piece of code, it can also include additional rules or conditions for the exchange or transaction to complete. This concept of smart contracts on a blockchain lies at the core of applying this unique technology in a circular economy.</p>
+      </div>
+
+      <div class="article-foot">
+        <a class="btn ghost" href="../times.html">← All of CirFin Times</a>
+        <a class="btn primary" href="mailto:cirfinorg@gmail.com">Discuss this piece</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:10px;">CirFin</div>
+        <p style="color:var(--text-dim); font-size:14px;">Stories, opinions, and lessons from the best of the best.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="../podcast.html">Podcast</a>
+        <a href="../times.html">CirFin Times</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="mailto:cirfinorg@gmail.com">cirfinorg@gmail.com</a>
+        <a href="https://www.youtube.com/playlist?list=PL9DrhYMRnzSUXSZbwNfoGp1QJdYQYfTbT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+
+
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/data.js?v=4"></script>
+<script src="../assets/main.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem("cirfin-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CirFin — Conversations and independent writing</title>
+<meta name="description" content="CirFin brings people and ideas into focus through thoughtful conversations and independent writing about what shapes our world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=10">
+<style>
+  #intro{
+    height:calc(100vh - 81px);
+    min-height:560px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:36px;
+    text-align:center; position:relative; padding:0 24px;
+    background:radial-gradient(ellipse at 50% 30%, rgba(47,190,115,0.07), transparent 62%);
+  }
+  #intro .intro-brand{
+    font-family:var(--serif-news); font-size:clamp(52px,8.5vw,104px);
+    font-weight:400; line-height:1; color:var(--accent);
+  }
+  #intro .type-wrap{
+    font-family:var(--serif-news); font-weight:400;
+    font-size:clamp(26px,4.6vw,54px);
+    color:var(--text); line-height:1.2; min-height:1.3em;
+    max-width:900px;
+  }
+  #intro .type-wrap #typewriter{ color:var(--text); }
+  #intro .type-wrap .cursor{
+    display:inline-block; width:3px; height:0.9em; margin-left:4px;
+    background:var(--accent); vertical-align:-0.12em;
+    animation:blink 0.9s step-end infinite;
+  }
+  #intro .type-sub{
+    margin:0; color:var(--text-dim); font-family:var(--serif-news);
+    font-size:24px; font-style:italic;
+  }
+  #intro .intro-panels{
+    display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:28px; width:100%; max-width:760px; margin:0 auto;
+    text-align:center; animation:panels-in .8s .25s both ease-out;
+  }
+  #intro .intro-panel{
+    display:flex; flex-direction:column; align-items:center; padding:30px 28px;
+    min-height:190px; border:1px solid var(--line-strong); border-top:3px solid var(--accent);
+    background:linear-gradient(145deg, rgba(var(--accent-rgb),.08), rgba(var(--bg-rgb),.94) 48%);
+    transition:background .25s ease, transform .25s ease, border-color .25s ease;
+  }
+  #intro .intro-panel:hover{ background:var(--bg-soft); transform:translateY(-6px); border-color:var(--accent); }
+  #intro .intro-panel h2{
+    font-family:var(--serif-news); font-size:28px; font-weight:400; margin:0 0 14px;
+  }
+  #intro .intro-panel p{
+    color:var(--text-dim); font-size:15px; line-height:1.6; margin:0 0 22px; max-width:300px;
+  }
+  #intro .intro-panel a{ color:var(--accent); font-size:15px; margin-top:auto; }
+  @keyframes panels-in{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
+  @media (max-width: 900px){
+    #intro{ gap:22px; }
+    #intro .intro-brand{ font-size:clamp(52px,14vw,84px); }
+    #intro .type-wrap{ font-size:clamp(24px,7vw,40px); }
+    #intro .type-sub{ font-size:18px; }
+    #intro .intro-panels{ gap:16px; width:100%; max-width:520px; }
+    #intro .intro-panel{ padding:18px 12px; min-height:182px; }
+    #intro .intro-panel h2{ font-size:18px; margin-bottom:12px; }
+    #intro .intro-panel p{ font-size:12px; margin-bottom:10px; }
+    #intro .intro-panel a{ font-size:11px; }
+  }
+  .scroll-button{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+    width:44px; height:44px; border:1px solid var(--line-strong); border-radius:50%;
+    background:transparent; color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .scroll-button:hover{ border-color:var(--accent); color:#49D98A; background:rgba(var(--accent-rgb),.08); }
+  .scroll-button::before{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    border:1px solid var(--accent); opacity:0;
+    animation:ring-ping 2.6s ease-out infinite;
+  }
+  .scroll-button .arrow{
+    display:block; width:16px; height:16px;
+    background-color:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation:chevron-bounce 1.8s ease-in-out infinite;
+  }
+  /* Click "launch" feedback: button pulses, a trailing chevron shoots down and fades,
+     and the idle bounce briefly pauses so the launch reads clearly. */
+  .scroll-button.is-launching{ animation:launch-pulse .5s ease-out; }
+  .scroll-button.is-launching .arrow{ animation:launch-arrow .55s ease-in; }
+  .scroll-button.is-launching::after{
+    content:""; position:absolute; left:50%; top:50%;
+    width:16px; height:16px; margin:-8px 0 0 -8px;
+    background-color:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation:launch-trail .55s ease-out;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  @keyframes ring-ping{
+    0%{ transform:scale(0.85); opacity:.5; }
+    70%{ transform:scale(1.5); opacity:0; }
+    100%{ opacity:0; }
+  }
+  @keyframes chevron-bounce{
+    0%,100%{ transform:translateY(0); opacity:.7; }
+    50%{ transform:translateY(5px); opacity:1; }
+  }
+  @keyframes launch-pulse{
+    0%{ transform:translateX(-50%) scale(1); }
+    35%{ transform:translateX(-50%) scale(0.88); border-color:var(--accent); }
+    100%{ transform:translateX(-50%) scale(1); }
+  }
+  @keyframes launch-arrow{
+    0%{ transform:translateY(0); opacity:1; }
+    100%{ transform:translateY(22px); opacity:0; }
+  }
+  @keyframes launch-trail{
+    0%{ transform:translateY(0); opacity:.9; }
+    100%{ transform:translateY(34px); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scroll-button::before{ animation:none; opacity:0; }
+    .scroll-button .arrow{ animation:none; }
+    .scroll-button.is-launching,
+    .scroll-button.is-launching .arrow,
+    .scroll-button.is-launching::after{ animation:none; }
+  }
+
+  .recent-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  #story{
+    min-height:calc(100vh - 81px);
+    display:flex; align-items:center;
+    position:relative;
+  }
+  .home-story{
+    display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start;
+    width:100%;
+  }
+  .home-story h2{
+    font-family:var(--serif-news); font-size:clamp(40px,5vw,64px);
+    font-weight:400; line-height:1.08; margin:16px 0 24px;
+  }
+  .home-story p{ color:var(--text-dim); font-size:18px; line-height:1.7; max-width:520px; }
+  .home-story-photo{
+    aspect-ratio:4 / 3; border:1px solid var(--line-strong); background:
+      linear-gradient(145deg, rgba(var(--accent-rgb),.16), transparent 48%), var(--bg-soft);
+    display:flex; align-items:center; justify-content:center; color:var(--text-faint);
+    font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+    overflow:hidden;
+  }
+  .home-story-photo img{
+    width:100%; height:100%; object-fit:contain; display:block;
+  }
+  .home-story h2.story-heading{
+    font-size:clamp(28px,3.4vw,42px); font-weight:500; line-height:1.15; margin:0 0 24px; color:var(--accent);
+  }
+  #recent .section-head h2{ color:var(--accent); }
+  .recent-card{ min-height:100%; }
+  .recent-card .recent-cover{
+    position:relative; height:120px; margin:-30px -28px 22px;
+    background:radial-gradient(circle at 30% 20%, rgba(47,190,115,.22), transparent 55%), linear-gradient(145deg, var(--cover-grad-1), var(--cover-grad-2));
+  }
+  .recent-card .recent-cover img{ width:100%; height:100%; object-fit:cover; opacity:.78; }
+  .recent-card .recent-cover .date-chip{ position:absolute; top:12px; left:14px; background:#0A0A09; color:#F3EFE7; }
+  .recent-card .recent-kind{ color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+  .recent-card h3{ font-family:var(--serif-news); font-size:22px; font-weight:400; line-height:1.25; margin:12px 0 10px; }
+  .recent-card p{ color:var(--text-dim); font-size:14px; margin:0 0 20px; }
+  .recent-card .recent-link{ color:var(--accent); font-size:14px; margin-top:auto; }
+  @media (max-width: 900px){ .recent-grid{ grid-template-columns:1fr; } }
+  @media (max-width: 900px){ .home-story{ grid-template-columns:1fr; gap:40px; } }
+
+  .cta-band{
+    border:1px solid var(--line); border-radius:18px;
+    padding:56px; text-align:center;
+    background:radial-gradient(circle at 50% 0%, rgba(47,190,115,0.08), transparent 60%);
+  }
+  .cta-band h2{ font-family:var(--serif); font-size:clamp(26px,3.4vw,40px); font-weight:500; margin:0 0 16px; }
+  .cta-band p{ font-family:var(--serif); color:var(--text-dim); font-size:clamp(20px,2.4vw,32px); font-weight:500; white-space:nowrap; margin:0 auto 28px; }
+  .cta-band .cta-row{ justify-content:center; }
+
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a href="index.html" class="logo">CirFin</a>
+    <nav class="main">
+      <a href="index.html" class="active">Home</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="times.html">CirFin Times</a>
+    </nav>
+    <div class="bar-actions"><button class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">&#9728;</button><button class="navmenu-toggle" aria-label="Menu">☰</button></div>
+  </div>
+</header>
+
+<section id="intro">
+  <div class="intro-brand">CirFin</div>
+  <div class="type-wrap"><span id="typewriter"></span><span class="cursor"></span></div>
+  <p class="type-sub">From the best of the best.</p>
+  <div class="intro-panels">
+    <div class="intro-panel">
+      <h2>The CirFin Podcast</h2>
+      <p>Long-form discussions across climate, technology, entrepreneurship, and more.</p>
+      <a href="podcast.html">Listen to the podcast<span class="arrow-right"></span></a>
+    </div>
+    <div class="intro-panel">
+      <h2>The CirFin Times</h2>
+      <p>Independent essays and opinions on the news, AI, climate, culture, and more.</p>
+      <a href="times.html">Read The CirFin Times<span class="arrow-right"></span></a>
+    </div>
+  </div>
+  <a class="scroll-button" href="#content-start" aria-label="Scroll to content" title="Scroll to content"><span class="arrow"></span></a>
+</section>
+
+<main id="content-start">
+  <section id="story">
+    <div class="wrap home-story">
+      <div data-reveal>
+        <h2 class="story-heading">Our story</h2>
+        <p>Everyone has a story to tell.</p>
+        <p>At CirFin, we love telling stories.</p>
+        <p>We look for the people who have sought the unconventional path to their careers, and whose stories help those around them.</p>
+        <p>CirFin's efforts have been recognized by renowned international institutions such as the <strong>Princess Diana</strong> and <strong>We Are Family Foundation</strong>.</p>
+      </div>
+      <div class="home-story-photo"><img src="assets/our-story.jpg?v=8" alt="Portrait photo" loading="lazy"></div>
+    </div>
+    <a class="scroll-button" href="#recent" aria-label="Scroll to Recent" title="Scroll to Recent"><span class="arrow"></span></a>
+  </section>
+
+  <section id="recent">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Recent</h2>
+      </div>
+      <div class="recent-grid" id="recent-grid" data-reveal></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <p>Let us know what content and interviews you'd like to see!</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:cirfinorg@gmail.com">Pitch a guest</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:10px;">CirFin</div>
+        <p style="color:var(--text-dim); font-size:14px;">Stories, opinions, and lessons.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="podcast.html">Podcast</a>
+        <a href="times.html">CirFin Times</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="mailto:cirfinorg@gmail.com">cirfinorg@gmail.com</a>
+        <a href="https://www.youtube.com/playlist?list=PL9DrhYMRnzSUXSZbwNfoGp1QJdYQYfTbT" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+
+
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=4"></script>
+<script src="assets/main.js?v=11"></script>
+<script>
+  const recentEpisode = EPISODES[0];
+  const recentArticles = ARTICLES.slice(0, 2);
+  const recentItems = [
+    { kind: "The CirFin Podcast", title: recentEpisode.title, description: `${recentEpisode.guest} — ${recentEpisode.role}`, href: recentEpisode.url, link: "Listen to the podcast" },
+    ...recentArticles.map(article => ({ kind: "CirFin Times", title: article.title, description: article.excerpt, href: `times/${article.slug}.html`, link: "Read the article", date: article.date, image: article.image }))
+  ];
+  document.getElementById("recent-grid").innerHTML = recentItems.map(item => `
+    <a class="card recent-card" href="${item.href}"${item.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>
+      <span class="recent-kind">${item.kind}</span>
+      ${item.date ? `<div class="recent-cover">${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy">` : ""}<span class="tag date-chip">${item.date}</span></div>` : ""}
+      <h3>${item.title}</h3>
+      <p>${item.description}</p>
+      <span class="recent-link">${item.link}<span class="arrow-right"></span></span>
+    </a>
+  `).join("");
+
+  /* ---- Typewriter intro ---- */
+  (function () {
+    const phrases = [
+      "Stories.",
+      "Opinions.",
+      "Lessons."
+    ];
+    const el = document.getElementById("typewriter");
+    let pIndex = 0, charIndex = 0, deleting = false;
+
+    function tick() {
+      const phrase = phrases[pIndex];
+      if (!deleting) {
+        charIndex++;
+        el.textContent = phrase.slice(0, charIndex);
+        if (charIndex === phrase.length) { deleting = true; setTimeout(tick, 1200); return; }
+        setTimeout(tick, 65 + Math.random() * 40);
+      } else {
+        charIndex--;
+        el.textContent = phrase.slice(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          pIndex = (pIndex + 1) % phrases.length;
+          setTimeout(tick, 350);
+          return;
+        }
+        setTimeout(tick, 32);
+      }
+    }
+    tick();
+  })();
+
+  /* ---- Intro fades/rises away as you scroll into the page ---- */
+  (function () {
+    const introEl = document.getElementById("intro");
+    if (!introEl) return;
+    let ticking = false;
+    function apply() {
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, window.scrollY / (vh * 0.9)));
+      introEl.style.opacity = String(1 - p);
+      introEl.style.transform = `translateY(${-p * 70}px) scale(${1 - p * 0.06})`;
+      introEl.style.pointerEvents = p > 0.85 ? "none" : "auto";
+      ticking = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (!ticking) { requestAnimationFrame(apply); ticking = true; }
+    }, { passive: true });
+    apply();
+  })();
+</script>
+</body>
+</html>
