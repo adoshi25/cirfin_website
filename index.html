@@ -55,6 +55,10 @@
   #intro .intro-panel h2{
     font-family:var(--serif-news); font-size:28px; font-weight:400; margin:0 0 14px;
   }
+  #intro .intro-panel h2 .mobile-break{ display:none; }
+  @media (max-width: 600px){
+    #intro .intro-panel h2 .mobile-break{ display:block; }
+  }
   #intro .intro-panel p{
     color:var(--text-dim); font-size:15px; line-height:1.6; margin:0 0 22px; max-width:300px;
   }
@@ -227,7 +231,7 @@
       <a href="podcast.html">Listen to the podcast<span class="arrow-right"></span></a>
     </div>
     <div class="intro-panel">
-      <h2>The CirFin Times</h2>
+      <h2>The CirFin<br class="mobile-break"> Times</h2>
       <p>Independent essays and opinions on the news, AI, climate, culture, and more.</p>
       <a href="times.html">Read The CirFin Times<span class="arrow-right"></span></a>
     </div>
