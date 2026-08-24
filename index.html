@@ -46,12 +46,20 @@
     text-align:center; animation:panels-in .8s .25s both ease-out;
   }
   #intro .intro-panel{
+    position:relative;
     display:flex; flex-direction:column; align-items:center; padding:30px 28px;
     min-height:190px; border:1px solid var(--line-strong); border-top:3px solid var(--accent);
     background:linear-gradient(145deg, rgba(var(--accent-rgb),.08), rgba(var(--bg-rgb),.94) 48%);
     transition:background .25s ease, transform .25s ease, border-color .25s ease;
   }
   #intro .intro-panel:hover{ background:var(--bg-soft); transform:translateY(-6px); border-color:var(--accent); }
+  /* On touch devices (iPhone/iPad), make the whole card tappable — not
+     just the small "Listen/Read" link — via an invisible full-card
+     overlay link. Desktop keeps the explicit link only. */
+  #intro .intro-panel .card-link{ display:none; }
+  @media (hover: none) and (pointer: coarse){
+    #intro .intro-panel .card-link{ display:block; position:absolute; inset:0; }
+  }
   #intro .intro-panel h2{
     font-family:var(--serif-news); font-size:28px; font-weight:400; margin:0 0 14px;
   }
@@ -226,11 +234,13 @@
   <p class="type-sub">From the best of the best.</p>
   <div class="intro-panels">
     <div class="intro-panel">
+      <a class="card-link" href="podcast.html" aria-hidden="true" tabindex="-1"></a>
       <h2>The CirFin Podcast</h2>
       <p>Long-form discussions across climate, technology, entrepreneurship, and more.</p>
       <a href="podcast.html">Listen to the podcast<span class="arrow-right"></span></a>
     </div>
     <div class="intro-panel">
+      <a class="card-link" href="times.html" aria-hidden="true" tabindex="-1"></a>
       <h2>The CirFin<br class="mobile-break"> Times</h2>
       <p>Independent essays and opinions on the news, AI, climate, culture, and more.</p>
       <a href="times.html">Read The CirFin Times<span class="arrow-right"></span></a>
