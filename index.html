@@ -72,6 +72,14 @@
     #intro .intro-panel a{ font-size:11px; }
     .scroll-button{ bottom:calc(132px + env(safe-area-inset-bottom)); }
   }
+  /* Phone-width only (not tablets) — centered hero text reads cramped on
+     narrow screens, so left-align it there. */
+  @media (max-width: 600px){
+    #intro{ align-items:flex-start; text-align:left; }
+    #intro .type-wrap{ text-align:left; }
+    #intro .intro-panels{ text-align:left; }
+    #intro .intro-panel{ align-items:flex-start; text-align:left; }
+  }
   .scroll-button{
     position:absolute; bottom:calc(26px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
     width:44px; height:44px; border:1px solid var(--line-strong); border-radius:50%;
